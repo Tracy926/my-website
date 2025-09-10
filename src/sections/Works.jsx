@@ -19,15 +19,18 @@ const Works = () => {
   const moveY = useRef(null);
 
   useGSAP(() => {
+    //move the image to the X position based on the value passed to x
     moveX.current = gsap.quickTo(previewRef.current, "x", {
       duration: 1.5,
       ease: "power3.out",
     });
+    //move the image to the Y position based on the value passed to y
     moveY.current = gsap.quickTo(previewRef.current, "y", {
       duration: 2,
       ease: "power3.out",
     });
 
+    //animate the project list
     gsap.from("#project", {
       y: 100,
       opacity: 0,
@@ -35,6 +38,7 @@ const Works = () => {
       duration: 1,
       stagger: 0.3,
       ease: "back.out",
+      //only animate when reached the projects page
       scrollTrigger: {
         trigger: "#project",
       },
@@ -42,12 +46,15 @@ const Works = () => {
   }, []);
 
   const handleMouseEnter = (index) => {
+    //show the image if hover on desktop
     if (window.innerWidth < 768) return;
     setCurrentIndex(index);
 
+    //return the index of the current element to overlay
     const el = overlayRefs.current[index];
     if (!el) return;
 
+    //animate showing the blackoverlay
     gsap.killTweensOf(el);
     gsap.fromTo(
       el,
@@ -61,6 +68,7 @@ const Works = () => {
       }
     );
 
+    //handles the floating image animation to show it
     gsap.to(previewRef.current, {
       opacity: 1,
       scale: 1,
@@ -70,12 +78,14 @@ const Works = () => {
   };
 
   const handleMouseLeave = (index) => {
+    //hide the image if leave on desktop
     if (window.innerWidth < 768) return;
     setCurrentIndex(null);
 
     const el = overlayRefs.current[index];
     if (!el) return;
 
+    //animate to hide the black overlay
     gsap.killTweensOf(el);
     gsap.to(el, {
       clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
@@ -83,6 +93,7 @@ const Works = () => {
       ease: "power2.in",
     });
 
+    //handles the floating image animation to hide it
     gsap.to(previewRef.current, {
       opacity: 0,
       scale: 0.95,
@@ -93,25 +104,30 @@ const Works = () => {
 
   const handleMouseMove = (e) => {
     if (window.innerWidth < 768) return;
+    //store mouse x and y position 
     mouse.current.x = e.clientX + 24;
     mouse.current.y = e.clientY + 24;
+    //pass the coordinates to GSAP function
     moveX.current(mouse.current.x);
     moveY.current(mouse.current.y);
   };
 
   return (
-    <section id="work" className="flex flex-col min-h-screen">
+    <section id="work" className="flex flex-col ">
+    {/* The usual animated header section */}
       <AnimatedHeaderSection
-        subTitle={"Logic meets Aesthetics, Seamlessly"}
+        subTitle={"my personal portfolio"}
         title={"Works"}
         text={text}
         textColor={"text-black"}
         withScrollTrigger={true}
       />
+
       <div
         className="relative flex flex-col font-light"
         onMouseMove={handleMouseMove}
       >
+        {/* Go through the projects array to load all the projects */}
         {projects.map((project, index) => (
           <div
             key={project.id}
@@ -122,6 +138,7 @@ const Works = () => {
           >
             {/* overlay */}
             <div
+              //generate a ref for each overlay based on the index
               ref={(el) => {
                 overlayRefs.current[index] = el;
               }}
@@ -133,10 +150,13 @@ const Works = () => {
               <h2 className="lg:text-[32px] text-[26px] leading-none">
                 {project.name}
               </h2>
+              {/* The arrow component in the right side */}
               <Icon icon="lucide:arrow-up-right" className="md:size-6 size-5" />
             </div>
+
             {/* divider */}
             <div className="w-full h-0.5 bg-black/80" />
+
             {/* framework */}
             <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
               {project.frameworks.map((framework) => (
@@ -148,6 +168,7 @@ const Works = () => {
                 </p>
               ))}
             </div>
+
             {/* mobile preview image */}
             <div className="relative flex items-center justify-center px-10 md:hidden h-[400px]">
               <img
@@ -163,6 +184,7 @@ const Works = () => {
             </div>
           </div>
         ))}
+
         {/* desktop Flaoting preview image */}
         <div
           ref={previewRef}

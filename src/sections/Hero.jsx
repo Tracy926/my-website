@@ -3,19 +3,21 @@ import { Planet } from "../components/Planet";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import { useMediaQuery } from "react-responsive";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
+
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
-  const text = `I help growing brands and startups gain an
-unfair advantage through premium
-results driven webs/apps`;
+  const text = `I'm a BSIT graduate passionate about building
+modern, user-friendly websites and apps
+that solve real problems and create impact.`;
   return (
     <section id="home" className="flex flex-col justify-end min-h-screen">
       <AnimatedHeaderSection
-        subTitle={"404 No Bugs Found"}
-        title={"Ali Sanati"}
+        subTitle={"Developer | Gacha Enthusiast"}
+        title={"Dave Bolima"}
         text={text}
         textColor={"text-black"}
       />
+     {/*Used to render the 3d image  */}
       <figure
         className="absolute inset-0 -z-50"
         style={{ width: "100vw", height: "100vh" }}
@@ -57,6 +59,7 @@ results driven webs/apps`;
             </group>
           </Environment>
         </Canvas>
+
       </figure>
     </section>
   );

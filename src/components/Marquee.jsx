@@ -13,6 +13,7 @@ const Marquee = ({
   const containerRef = useRef(null);
   const itemsRef = useRef([]);
 
+  // The GSAP animation function for horizontal looping
   function horizontalLoop(items, config) {
     items = gsap.utils.toArray(items);
     config = config || {};
@@ -117,6 +118,8 @@ const Marquee = ({
     return tl;
   }
 
+  //Controls the scrolling speed and direction based on user scroll
+  //edit the itemsRef.current for current project
   useEffect(() => {
     const tl = horizontalLoop(itemsRef.current, {
       repeat: -1,
@@ -142,11 +145,13 @@ const Marquee = ({
     });
     return () => tl.kill();
   }, [items, reverse]);
+
   return (
     <div
       ref={containerRef}
       className={`overflow-hidden w-full h-20 md:h-[100px] flex items-center marquee-text-responsive font-light uppercase whitespace-nowrap ${className}`}
     >
+      {/*Container for the text from the items array */}
       <div className="flex">
         {items.map((text, index) => (
           <span

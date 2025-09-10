@@ -2,6 +2,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
+
+//GSAP Animations for Service Summary Section
 const ServiceSummary = () => {
   useGSAP(() => {
     gsap.to("#title-service-1", {
@@ -33,6 +35,8 @@ const ServiceSummary = () => {
       },
     });
   });
+
+  //the text in this section 
   return (
     <section className="mt-20 overflow-hidden font-light leading-snug text-center mb-42 contact-text-responsive">
       <div id="title-service-1">
@@ -42,7 +46,8 @@ const ServiceSummary = () => {
         id="title-service-2"
         className="flex items-center justify-center gap-3 translate-x-16"
       >
-        <p className="font-normal">Development</p>
+        <p className="font-normal">Networks</p>
+        {/*Gold line*/}
         <div className="w-10 h-1 md:w-32 bg-gold" />
         <p>Deployment</p>
       </div>

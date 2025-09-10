@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
+import { navigation } from "../constants";
 import { socials } from "../constants";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Link } from "react-scroll";
 
 const Navbar = () => {
+
   const navRef = useRef(null);
   const linksRef = useRef([]);
   const contactRef = useRef(null);
@@ -14,14 +16,18 @@ const Navbar = () => {
   const iconTl = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [showBurger, setShowBurger] = useState(true);
+
   useGSAP(() => {
+    //hide the entire navbar offscreen to the right
     gsap.set(navRef.current, { xPercent: 100 });
+    //hide the links and contact info offscreen to the left
     gsap.set([linksRef.current, contactRef.current], {
       autoAlpha: 0,
       x: -20,
     });
 
     tl.current = gsap
+    // gsap animation to pull out the text inside the navbar
       .timeline({ paused: true })
       .to(navRef.current, {
         xPercent: 0,
@@ -49,7 +55,7 @@ const Navbar = () => {
         },
         "<+0.2"
       );
-
+    // gsap animation to rotate the burger/navbar icon into an X
     iconTl.current = gsap
       .timeline({ paused: true })
       .to(topLineRef.current, {
@@ -70,6 +76,7 @@ const Navbar = () => {
       );
   }, []);
 
+  // check the scroll to hide the burger/navbar icon
   useEffect(() => {
     let lastScrollY = window.scrollY;
     const handleScroll = () => {
@@ -85,6 +92,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Toggles the menu by calling the tl and icont1 functions above
   const toggleMenu = () => {
     if (isOpen) {
       tl.current.reverse();
@@ -95,18 +103,25 @@ const Navbar = () => {
     }
     setIsOpen(!isOpen);
   };
+  
   return (
     <>
       <nav
+        //background color of the navbar when it is pulled out as well as location and size
         ref={navRef}
         className="fixed z-50 flex flex-col justify-between w-full h-full px-10 uppercase bg-black text-white/80 py-28 gap-y-10 md:w-1/2 md:left-1/2"
       >
         <div className="flex flex-col text-5xl gap-y-2 md:text-6xl lg:text-8xl">
-          {["home", "services", "about", "work", "contact"].map(
+          {/*Loops through each item in the navigation array.*/}
+          {navigation.map(
             (section, index) => (
-              <div key={index} ref={(el) => (linksRef.current[index] = el)}>
+              <div 
+                key={index} 
+                //allows to use GSAP animations
+                ref={(el) => (linksRef.current[index] = el)}>
                 <Link
-                  className="transition-all duration-300 cursor-pointer hover:text-white"
+                  className="transition-all duration-300 cursor-pointer hover:text-gold"
+                  //redirect to section id based on "id" in e.g. hero.jsx where id is home
                   to={`${section}`}
                   smooth
                   offset={0}
@@ -119,18 +134,24 @@ const Navbar = () => {
           )}
         </div>
         <div
+        //the contact section inside the navbar
           ref={contactRef}
           className="flex flex-col flex-wrap justify-between gap-8 md:flex-row"
         >
+          {/*the text in the left side*/}
           <div className="font-light">
-            <p className="tracking-wider text-white/50">E-mail</p>
+            <p className="tracking-wider text-white/50">
+            E-mail
+            </p>
             <p className="text-xl tracking-widest lowercase text-pretty">
-              JohnDoe@gmail.com
+              bolimadavealdwin@gmail.com
             </p>
           </div>
+          {/*the text in the right side*/}
           <div className="font-light">
             <p className="tracking-wider text-white/50">Social Media</p>
             <div className="flex flex-col flex-wrap md:flex-row gap-x-2">
+              {/*Loops through each item in the socials array.*/}
               {socials.map((social, index) => (
                 <a
                   key={index}
@@ -147,8 +168,11 @@ const Navbar = () => {
         </div>
       </nav>
       <div
+      // classname to define its position and size
+      // toggleMenu to call the gsap animation
         className="fixed z-50 flex flex-col items-center justify-center gap-1 transition-all duration-300 bg-black rounded-full cursor-pointer w-14 h-14 md:w-20 md:h-20 top-4 right-10"
         onClick={toggleMenu}
+        // if condition to hide the burger/navbar icon when scrolling down
         style={
           showBurger
             ? { clipPath: "circle(50% at 50% 50%)" }
@@ -156,10 +180,12 @@ const Navbar = () => {
         }
       >
         <span
+        // the 2 lines for the navbar icon (line 1)
           ref={topLineRef}
           className="block w-8 h-0.5 bg-white rounded-full origin-center"
         ></span>
         <span
+        // the 2 lines for the navbar icon (line 2)
           ref={bottomLineRef}
           className="block w-8 h-0.5 bg-white rounded-full origin-center"
         ></span>

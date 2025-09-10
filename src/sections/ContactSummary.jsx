@@ -13,13 +13,16 @@ const ContactSummary = () => {
     "Excellence",
   ];
   const items2 = [
-    "contact us",
-    "contact us",
-    "contact us",
-    "contact us",
-    "contact us",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Python",
+    "MySQL",
+    "PHP",
   ];
 
+  // pin the section when it comes to the center of the viewport
+  // markers can be used for debugging
   useGSAP(() => {
     gsap.to(containerRef.current, {
       scrollTrigger: {
@@ -34,19 +37,25 @@ const ContactSummary = () => {
     });
   }, []);
   return (
+    //classname for the whole section
     <section
       ref={containerRef}
       className="flex flex-col items-center justify-between min-h-screen gap-12 mt-16"
     >
-      <Marquee items={items} />
+      {/* Top thing that is sliding around aka Marquee */}
+      <Marquee 
+        items={items} />
+
+      {/* Middle text */}
       <div className="overflow-hidden font-light text-center contact-text-responsive">
         <p>
-          “ Let’s build a <br />
-          <span className="font-normal">memorable</span> &{" "}
-          <span className="italic">inspiring</span> <br />
-          web application <span className="text-gold">together</span> “
+          “ If you can dream it,  <br />
+          <span className="font-normal">you can do it. ”</span><br />
+          <span className="text-gold ml-50"> - Enzo Ferrari</span> 
         </p>
       </div>
+
+      {/* Bottom thing that is sliding around aka Marquee */}
       <Marquee
         items={items2}
         reverse={true}
