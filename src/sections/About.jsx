@@ -1,18 +1,23 @@
 import { useRef } from "react";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { AnimatedTextLines } from "../components/AnimatedTextLines";
-import AnimatedAboutText from "../components/AnimatedAboutText";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 const About = () => {
-  const text = `Passionate about building robust, 
-    high-performance networks— from scalable  
-    cloud infrastructure to secure systems.`;
+  const text = `Passionate about clean architecture
+    I build scalable, high-performance solutions
+    from prototype to production`;
+const aboutText = `Driven BSIT student interested in network infrastructure, with a passion for building secure, scalable, and efficient systems. Every configuration is a commitment to reliability— the kind that users never see but always depend on.
 
+When I'm not optimizing networks, you can find me:
+
+✨ Strategizing pulls in my favorite gacha games (a different kind of resource management)
+🌐 Continuously adding to my skill set by working on side projects that interest me
+🏊‍♂️ Taking a break from the screen by touching grass and swimming
+✈️ Planning my next travel adventure to experience new cultures and cuisines.`;
   const imgRef = useRef(null);
   useGSAP(() => {
-    // GSAP animation for the about section
     gsap.to("#about", {
       scale: 0.95,
       scrollTrigger: {
@@ -25,7 +30,6 @@ const About = () => {
       ease: "power1.inOut",
     });
 
-    // GSAP animation for the image
     gsap.set(imgRef.current, {
       clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
     });
@@ -36,18 +40,15 @@ const About = () => {
       scrollTrigger: { trigger: imgRef.current },
     });
   });
-  
   return (
-    //id and classname for the main about page section
     <section id="about" className="min-h-screen bg-black rounded-b-4xl">
       <AnimatedHeaderSection
-        subTitle={"99% of gamblers quit before they win"}
+        subTitle={"Cod with purpose, Built to scale"}
         title={"About"}
         text={text}
         textColor={"text-white"}
         withScrollTrigger={true}
       />
-      {/* Image */}
       <div className="flex flex-col items-center justify-between gap-16 px-10 pb-16 text-xl font-light tracking-wide lg:flex-row md:text-2xl lg:text-3xl text-white/60">
         <img
           ref={imgRef}
@@ -55,9 +56,7 @@ const About = () => {
           alt="man"
           className="w-md rounded-3xl"
         />
-        {/* Text for the image */}
-          <AnimatedAboutText />
-
+        <AnimatedTextLines text={aboutText} className={"w-full"} />
       </div>
     </section>
   );
