@@ -123,7 +123,7 @@ export const timelineData = [
     description: [
       "Associated Vice President - Peer Tutor Society",
       "Consistent First Dean's Lister",
-      "Graduated Cum Laude",
+      "Graduated Magna Cum Laude",
     ],
   },
 ];
